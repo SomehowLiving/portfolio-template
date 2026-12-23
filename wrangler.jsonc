@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  // Static assets only: there is no Worker script, so a request never runs
+  // code and costs no CPU. `bun run build` prerenders every page into
+  // .output/public; `bun run deploy` uploads it.
+  "name": "somehowliving",
+  "compatibility_date": "2026-12-01",
+  // Served only on the custom domains below, not on a workers.dev address.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./.output/public",
+    // Unknown URLs get the prerendered 404.html, with a 404 status.
+    "not_found_handling": "404-page",
+    // /work serves work/index.html; /work/ redirects to /work.
+    "html_handling": "drop-trailing-slash"
+  },
+  // Cloudflare creates and manages the DNS records for these. www is the
+  // canonical host; a zone Redirect Rule sends the bare domain to it.
+  "routes": [
+    { "pattern": "www.somehowliving.tech", "custom_domain": true },
+    { "pattern": "somehowliving.tech", "custom_domain": true }
+  ]
+}

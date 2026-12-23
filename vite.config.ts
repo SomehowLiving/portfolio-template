@@ -10,7 +10,18 @@ export default defineConfig({
     tsConfigPaths(),
     tailwindcss(),
     // src/server.ts wraps the SSR handler so server errors keep their stack.
-    tanstackStart({ server: { entry: "server" } }),
+    // Every page is prerendered to static HTML at build time, so Cloudflare
+    // serves plain files and no Worker code runs on a request.
+    tanstackStart({
+      server: { entry: "server" },
+      prerender: { enabled: true, crawlLinks: true, autoSubfolderIndex: true, failOnError: true },
+      pages: [
+        { path: "/" },
+        { path: "/work" },
+        // Served by Cloudflare for any URL that has no file (not_found_handling).
+        { path: "/404", prerender: { outputPath: "/404.html" } },
+      ],
+    }),
     nitro(),
     viteReact(),
   ],

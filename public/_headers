@@ -1,0 +1,4 @@
+# Cloudflare static-asset headers. Vite fingerprints everything under
+# /assets/, so a file there never changes and browsers can keep it a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
