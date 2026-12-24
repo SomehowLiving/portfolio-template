@@ -41,7 +41,7 @@ This site is my whole personality, thread and all. If it sparks something in you
 - [TanStack Start](https://tanstack.com/start) (React 19 + TanStack Router), TypeScript
 - Vite, Tailwind CSS 4
 - Animation is hand-written: SVG paths for the threads, `requestAnimationFrame` for the scroll story, CSS for reveals. No animation libraries.
-- Deployed on [Vercel](https://vercel.com)
+- Every page is prerendered to static HTML and served as plain files from [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), so no server code runs on a visit
 
 ## Where things live
 
@@ -57,6 +57,8 @@ This site is my whole personality, thread and all. If it sparks something in you
 bun install   # or npm install
 bun run dev   # or npm run dev
 ```
+
+To publish, sign in to Cloudflare once with `npx wrangler@4 login`, then run `bun run deploy`. It builds the static pages into `.output/public` and uploads them.
 
 ## Make it yours
 

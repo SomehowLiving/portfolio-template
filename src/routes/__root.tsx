@@ -8,13 +8,12 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { Analytics } from "@vercel/analytics/react";
 import { type ReactNode } from "react";
 
 import { ABOUT_SHORT, NAME, OG_IMAGE } from "../lib/seo";
 import appCss from "../styles.css?url";
 
-function NotFoundComponent() {
+export function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -145,8 +144,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      {/* Vercel Web Analytics: cookie-free page views, sent only from the live site. */}
-      <Analytics />
     </QueryClientProvider>
   );
 }
